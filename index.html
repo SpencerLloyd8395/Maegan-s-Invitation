@@ -1,0 +1,141 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Maegan 💜</title>
+
+    <style>
+        body {
+            background: linear-gradient(135deg, #ccccff, #fce4ec);
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .card {
+            background: white;
+            padding: 40px 25px;
+            border-radius: 25px;
+            box-shadow: 0 10px 40px #00000020;
+            width: 80%;
+            max-width: 400px;
+            z-index: 1;
+        }
+
+        .flower {
+            font-size: 80px;
+        }
+
+        h1 {
+            color: #6554a4;
+            font-size: 30px;
+        }
+
+        button {
+            padding: 15px 25px;
+            font-size: 18px;
+            border: none;
+            border-radius: 30px;
+            margin: 10px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            transform: scale(1.08);
+        }
+
+        #yes {
+            background: #9693e8;
+            color: white;
+        }
+
+        #no {
+            background: #eeeeee;
+            color: #555;
+        }
+
+        .heart {
+            position: fixed;
+            top: -50px;
+            pointer-events: none;
+            animation: fall 4s linear forwards;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(115vh) rotate(360deg);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="card">
+        <div class="flower">🌺</div>
+
+        <h1 id="question">
+            Maegan, would you like to be my girlfriend?
+        </h1>
+
+        <div id="buttons">
+            <button id="yes" onclick="sayYes()">Yes 💜</button>
+            <button id="no" onclick="sayNo()">Not right now</button>
+        </div>
+
+        <p id="message"></p>
+    </div>
+
+    <script>
+        function sayYes() {
+            document.getElementById("question").textContent =
+                "IT'S OFFICIAL! 💜";
+
+            document.getElementById("buttons").style.display =
+                "none";
+
+            document.getElementById("message").textContent =
+                "Here's to our next chapter together. ❤️";
+
+            for (let i = 0; i < 80; i++) {
+                setTimeout(createHeart, i * 70);
+            }
+        }
+
+        function sayNo() {
+            document.getElementById("question").textContent =
+                "That's okay 💜";
+
+            document.getElementById("buttons").style.display =
+                "none";
+
+            document.getElementById("message").textContent =
+                "Take your time. No pressure.";
+        }
+
+        function createHeart() {
+            const heart = document.createElement("div");
+
+            heart.className = "heart";
+            heart.textContent =
+                ["💜", "🌺", "❤️", "💕"][Math.floor(Math.random() * 4)];
+
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.fontSize = (20 + Math.random() * 25) + "px";
+
+            document.body.appendChild(heart);
+
+            setTimeout(() => heart.remove(), 4000);
+        }
+    </script>
+
+</body>
+</html>
